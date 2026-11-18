@@ -1,6 +1,8 @@
 package Usuario;
 
 import java.util.Scanner;
+
+import Dados.dadosUsuario;
 import login.login;
 import login.mainLogin;
 import calculadoraTMB.CalcularTMB;
@@ -13,6 +15,7 @@ public class mainUsuario {
             return;
         }
         int opcao;
+        String resumoDados = " ";
         do{
             System.out.println("1 - Verificar TMB");
             System.out.println("2 - Verificar dados do Usúario");
@@ -30,9 +33,17 @@ public class mainUsuario {
 
     System.out.println("------- Tabela Taxa de metabolismo Basal -------");
     System.out.printf("Sua TMB é de %.2f kcal/dia%n", tmb);
-    break;
+                break;
+            case 2: 
+              resumoDados = dadosUsuario.dados(Usu.getNome(), Usu.getPeso(),Usu.getAltura(), Usu.getIdade(), Usu.getSexo());
+
+             System.out.println("----------- Dados do usúario ----------");
+             System.out.println(resumoDados);
+                break;
             }
 
         }   while(opcao != 3);
     }
 }
+
+//Tela do usuario, todos os topicos para ele mexer serão aqui

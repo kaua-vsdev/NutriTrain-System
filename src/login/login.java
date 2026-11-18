@@ -5,7 +5,6 @@ import java.util.Scanner;
 
 import calculadoraTMB.CalcularTMB;
 import Usuario.mainUsuario;
-import Usuario.Usuario;
 
 public class login{
 public static mainLogin cadastrar(Scanner sc){
