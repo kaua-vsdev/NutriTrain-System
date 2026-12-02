@@ -7,6 +7,7 @@ import login.mainLogin;
 import calculadoraTMB.CalcularTMB;
 import Dados.mainDados;
 import calcularTDEE.CalcularTDEE;
+import Treinos.inserirTreinos;
 
 public class mainUsuario {
         public static void main(String []args){
@@ -25,6 +26,7 @@ public class mainUsuario {
             System.out.println("1 - Verificar TMB");
             System.out.println("2 - Verificar dados do Usúario");
             System.out.println("3 - TDEE");
+            System.out.println("5 - Treinos");
             System.out.println("4 - Sair");
 
              opcao = sc.nextInt();
@@ -68,11 +70,14 @@ public class mainUsuario {
                 System.out.printf("Seu superávit é de %.2f kcal/dia%n", Superavit);
     break;
             case 4:
+
+    break;
+            case 5:
                 System.out.println("Obrigado por utilizar nosso sistema!!");
     break;
             }
 
-        }   while(opcao != 4);
+        }   while(opcao != 5);
     }
 }
 
