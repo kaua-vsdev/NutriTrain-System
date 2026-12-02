@@ -14,5 +14,10 @@ public class inserirTreinos{
         for(int i = 0; i <= y; i++){
             x = sc.nextLine();
         }
+
+        System.out.println("Quantas series foram realizadas: ");
+        for(int i = 0; i < y; i++){
+            int ex = sc.nextInt();
+        }
     }
 }
