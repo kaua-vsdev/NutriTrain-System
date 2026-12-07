@@ -1,6 +1,8 @@
 package Treinos;
 
+import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.List;
 
 public class inserirTreinos{
     public static void main(String []args){
@@ -27,6 +29,7 @@ public class inserirTreinos{
             int rep = sc.nextInt();
         }
 
+        List<mainTreinos> list = new ArrayList<>();
         System.out.println("");
         for(mainTreinos MT : list){
             System.out.println(MT);
