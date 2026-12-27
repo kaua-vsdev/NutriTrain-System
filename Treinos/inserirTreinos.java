@@ -16,7 +16,7 @@ public class inserirTreinos{
 
         for(int i = 0; i < TRN.getQtd_exerc(); i++){
             System.out.println("Nome exercício: ");
-            TRN.setNome_exer(sc.next());
+            TRN.setNome_exer(sc.nextLine());
 
             System.out.println("Quantidade de series realizadas:");
             TRN.setQtd_series(sc.nextInt());

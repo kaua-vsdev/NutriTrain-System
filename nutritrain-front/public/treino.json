@@ -1,0 +1,13 @@
+{
+  "tipo": "Peito",
+  "data": "26/12/2026",
+  "exercicios": [
+    {
+      "nome": "Supino",
+      "series": [
+        { "peso": 38, "reps": 12 },
+        { "peso": 40, "reps": 12 }
+      ]
+    }
+  ]
+}

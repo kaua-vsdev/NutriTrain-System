@@ -6,6 +6,8 @@ private int qtd_exerc;
 private String nome_exer;
 private int qtd_series;
 private int qtd_exer_serie;
+private int[] repsPorSerie;
+private int[] pesoPorSerie;
 
 public int getQtd_exerc() {
      return qtd_exerc;
@@ -32,6 +34,21 @@ public void setQtd_exer_serie(int qtd_exer_serie) {
      this.qtd_exer_serie = qtd_exer_serie;
 }
 
+public int[] getRepsPorSerie() {
+        return repsPorSerie;
+    }
+
+    public void setRepsPorSerie(int[] repsPorSerie) {
+        this.repsPorSerie = repsPorSerie;
+    }
+
+    public int[] getPesoPorSerie() {
+        return pesoPorSerie;
+    }
+
+    public void setPesoPorSerie(int[] pesoPorSerie) {
+        this.pesoPorSerie = pesoPorSerie;
+    }
 
 
 }
