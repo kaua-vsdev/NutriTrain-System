@@ -43,9 +43,6 @@ public class inserirTreinos{
 
         }   
 
-
-
-
             sc.close();
     }
 }
