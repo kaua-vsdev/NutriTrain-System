@@ -1,12 +1,29 @@
 {
-  "tipo": "Peito",
-  "data": "26/12/2026",
+  "tipo": "Perna",
+  "data": "27/12/2026",
   "exercicios": [
     {
-      "nome": "Supino",
+      "nome": "Leg press",
       "series": [
-        { "peso": 38, "reps": 12 },
-        { "peso": 40, "reps": 12 }
+        { "peso": 250, "reps": 12 },
+        { "peso": 250, "reps": 12 },
+        { "peso": 280, "reps": 8 }
+      ]
+    },
+    {
+      "nome": "Extensora",
+      "series": [
+        { "peso": 60, "reps": 12 },
+        { "peso": 60, "reps": 12 },
+        { "peso": 66, "reps": 8 }
+      ]
+    },
+    {
+      "nome": "Panturrilha",
+      "series": [
+        { "peso": 80, "reps": 12 },
+        { "peso": 80, "reps": 12 },
+        { "peso": 88, "reps": 8 }
       ]
     }
   ]

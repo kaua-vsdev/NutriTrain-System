@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -11,7 +11,6 @@ import {
   Filler,
 } from "chart.js";
 import { Line } from "react-chartjs-2";
-import { treinoExemplo } from "./data/dadosTreino";
 import "./App.css";
 
 ChartJS.register(
@@ -29,28 +28,77 @@ const METRICAS = {
   peso: {
     titulo: "Peso (kg)",
     unidade: "kg",
-    cor: "#3b82f6", // Azul Royal luminoso
+    cor: "#3b82f6",
     corAreaTopo: "rgba(59, 130, 246, 0.35)",
   },
   reps: {
     titulo: "Repetições",
     unidade: "reps",
-    cor: "#10b981", // Verde Esmeralda
+    cor: "#10b981",
     corAreaTopo: "rgba(16, 185, 129, 0.35)",
   },
   volume: {
     titulo: "Volume (kg)",
     unidade: "kg",
-    cor: "#84cc16", // Verde Folha / Oliva vivo
+    cor: "#84cc16",
     corAreaTopo: "rgba(132, 204, 22, 0.32)",
   },
 };
 
 function App() {
+  // Começa vazio (null) esperando o arquivo que o Java vai criar
+  const [treino, setTreino] = useState(null);
   const [indiceExercicio, setIndiceExercicio] = useState(0);
   const [metrica, setMetrica] = useState("peso");
 
-  const exercicioAtual = treinoExemplo.exercicios[indiceExercicio];
+  // Função que vai lá na pasta public/ buscar o treino.json
+  async function carregarTreinoDoJava() {
+    try {
+      const resposta = await fetch(`/treino.json?t=${Date.now()}`);
+      if (!resposta.ok) return;
+
+      const dados = await resposta.json();
+      if (dados.exercicios && dados.exercicios.length > 0) {
+        setTreino(dados);
+        setIndiceExercicio(0);
+      }
+    } catch (erro) {
+      console.log("Arquivo treino.json ainda não foi gerado pelo Java.");
+    }
+  }
+
+  // Roda a busca automaticamente assim que a página abre
+  useEffect(() => {
+    carregarTreinoDoJava();
+  }, []);
+
+  // TELA DE ESPERA: aparece se o treino.json ainda não existir
+  if (!treino) {
+    return (
+      <div className="container">
+        <div className="card" style={{ textAlign: "center" }}>
+          <div className="badge-saude">
+            <span className="pulso"></span>
+            NUTRITRAIN • AGUARDANDO DADOS
+          </div>
+          <h1 style={{ marginBottom: "12px" }}>Nenhum treino carregado</h1>
+          <p style={{ color: "var(--texto-suave)", marginBottom: "20px" }}>
+            Rode o <strong>inserirTreinos.java</strong> primeiro e depois clique no botão abaixo.
+          </p>
+          <button
+            className="data"
+            onClick={carregarTreinoDoJava}
+            style={{ cursor: "pointer" }}
+          >
+            ↻ Carregar treino do Java
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // DAQUI PRA BAIXO: só roda quando o treino.json já foi carregado
+  const exercicioAtual = treino.exercicios[indiceExercicio] || treino.exercicios[0];
   const configMetrica = METRICAS[metrica];
 
   const valores = exercicioAtual.series.map((serie) => {
@@ -59,7 +107,6 @@ function App() {
     return serie.peso * serie.reps;
   });
 
-  // Cálculos rápidos para os cards de resumo
   const cargaMaxima = Math.max(...exercicioAtual.series.map((s) => s.peso));
   const totalReps = exercicioAtual.series.reduce((acc, s) => acc + s.reps, 0);
   const volumeTotal = exercicioAtual.series.reduce(
@@ -78,12 +125,7 @@ function App() {
         backgroundColor: (context) => {
           const { ctx, chartArea } = context.chart;
           if (!chartArea) return configMetrica.corAreaTopo;
-          const gradiente = ctx.createLinearGradient(
-            0,
-            chartArea.top,
-            0,
-            chartArea.bottom
-          );
+          const gradiente = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
           gradiente.addColorStop(0, configMetrica.corAreaTopo);
           gradiente.addColorStop(1, "rgba(5, 18, 28, 0)");
           return gradiente;
@@ -127,22 +169,13 @@ function App() {
     },
     scales: {
       x: {
-        grid: {
-          color: "rgba(16, 185, 129, 0.08)",
-        },
-        ticks: {
-          color: "#94a3b8",
-          font: { weight: "600" },
-        },
+        grid: { color: "rgba(16, 185, 129, 0.08)" },
+        ticks: { color: "#94a3b8", font: { weight: "600" } },
       },
       y: {
         beginAtZero: true,
-        grid: {
-          color: "rgba(14, 116, 144, 0.16)",
-        },
-        ticks: {
-          color: "#94a3b8",
-        },
+        grid: { color: "rgba(14, 116, 144, 0.16)" },
+        ticks: { color: "#94a3b8" },
         title: {
           display: true,
           text: configMetrica.titulo,
@@ -162,9 +195,18 @@ function App() {
               <span className="pulso"></span>
               NUTRITRAIN • BIO-PERFORMANCE
             </div>
-            <h1>{treinoExemplo.tipo}</h1>
+            <h1>{treino.tipo}</h1>
           </div>
-          <span className="data">{treinoExemplo.data}</span>
+          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+            <span className="data">{treino.data}</span>
+            <button
+              className="data"
+              onClick={carregarTreinoDoJava}
+              style={{ cursor: "pointer" }}
+            >
+              ↻ Atualizar
+            </button>
+          </div>
         </header>
 
         <div className="controles">
@@ -175,7 +217,7 @@ function App() {
               value={indiceExercicio}
               onChange={(e) => setIndiceExercicio(Number(e.target.value))}
             >
-              {treinoExemplo.exercicios.map((ex, index) => (
+              {treino.exercicios.map((ex, index) => (
                 <option key={ex.nome} value={index}>
                   {ex.nome}
                 </option>
