@@ -52,7 +52,7 @@ public static mainLogin cadastrar(Scanner sc){
         System.out.println("Digite sua altura(cm)");
         Usu.setAltura(sc.nextDouble());
         do{
-        if(Usu.getAltura() <= 50){
+        if(Usu.getAltura() <= 50){//Altura menor que 50 centimentros ele pede novamente
             System.out.println("ERRO!!");
             System.out.println("Digite novamente");
             Usu.setAltura(sc.nextDouble());

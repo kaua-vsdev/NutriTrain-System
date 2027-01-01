@@ -1,29 +1,11 @@
 {
-  "tipo": "Perna",
-  "data": "27/12/2026",
+  "tipo": "",
+  "data": "01/01/2027",
   "exercicios": [
     {
-      "nome": "Leg press",
+      "nome": "peck deckk",
       "series": [
-        { "peso": 250, "reps": 12 },
-        { "peso": 250, "reps": 12 },
-        { "peso": 280, "reps": 8 }
-      ]
-    },
-    {
-      "nome": "Extensora",
-      "series": [
-        { "peso": 60, "reps": 12 },
-        { "peso": 60, "reps": 12 },
-        { "peso": 66, "reps": 8 }
-      ]
-    },
-    {
-      "nome": "Panturrilha",
-      "series": [
-        { "peso": 80, "reps": 12 },
-        { "peso": 80, "reps": 12 },
-        { "peso": 88, "reps": 8 }
+        { "peso": 20, "reps": 12 }
       ]
     }
   ]

@@ -9,7 +9,11 @@ import java.util.ArrayList;
 public class inserirTreinos{
     public static void main(String []args){
         Scanner sc = new Scanner(System.in);
+         cadastrar(sc);
+         sc.close(); 
+    }
 
+        public static void cadastrar(Scanner sc) {
         List<mainTreinos> listaExercicios = new ArrayList<>();
 
         System.out.println("Digite o tipo de treino: (Ex: Costas): ");
@@ -59,6 +63,6 @@ public class inserirTreinos{
 
             ExportadorJson.salvarTreino(tipoTreino, dataAtual, listaExercicios); //Após a conclusão do for, os dados são mandados para o json do react
 
-            sc.close();
+
     }
 }
