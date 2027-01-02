@@ -13,7 +13,29 @@
         <div class="card card-cadastro">
             <div class="logo-area"></div>
             <span class="badge">NutriTrain</span>
+            <h1>Configure seu perfil</h1>
+            <p class="subtitulo">Preencha seus dados para a verificar seu TMB, TDEE e hidradatação</p>
         </div>
+
+        <form id="form-cadastro" class="form-grid">
+            <div class="campo full">
+                <label for="cad-idade">Nome</label>
+                <input type="text" id="cad-nome" placeholder="Kauã da Silva Santos" required/>
+            </div>
+
+            <div class="campo">
+                <label for="cad-idade">Idade</label>
+                <input type="number" id="cad-idade" min="10" max="100" placeholder="20">
+            </div>
+
+            <div class="campo">
+                <label for="cad-sexo">Sexo</label>
+                <select id="cad-sexo">
+                    <option value="M">Masculino</option>
+                    <option value="F">Feminino</option>
+                </select>
+            </div>
+        </form>
     </section>
     
 </body>
