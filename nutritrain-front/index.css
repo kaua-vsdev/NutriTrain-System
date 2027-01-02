@@ -1,0 +1,17 @@
+.raio-logo {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.6));
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.6));
+  }
+  50% {
+    transform: translateY(-4px) scale(1.05);
+    filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.9));
+  }
+}

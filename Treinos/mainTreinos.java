@@ -8,6 +8,7 @@ private int qtd_series;
 private int qtd_exer_serie;
 private int[] repsPorSerie;
 private int[] pesoPorSerie;
+private String dataAtual;
 
 public int getQtd_exerc() {
      return qtd_exerc;
@@ -49,6 +50,14 @@ public int[] getRepsPorSerie() {
     public void setPesoPorSerie(int[] pesoPorSerie) {
         this.pesoPorSerie = pesoPorSerie;
     }
+    
+    public String getDataAtual() {
+     return dataAtual;
+    }
+    public void setDataAtual(String dataAtual) {
+     this.dataAtual = dataAtual;
+    }
 
+    
 
 }

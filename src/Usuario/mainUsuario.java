@@ -1,5 +1,7 @@
     package Usuario;
 
+    import java.time.LocalDate;
+    import java.time.format.DateTimeFormatter;
     import java.util.Scanner;
 
     import login.login;
@@ -74,6 +76,7 @@
         break;
                 case 4:
                 inserirTreinos.cadastrar(sc);
+                System.out.println("Você treinou no dia " + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
         break;
                 case 5:
                     double Agua = Usu.getPeso() * 40;
